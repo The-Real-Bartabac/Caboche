@@ -1,0 +1,7 @@
+* text=auto
+*.bat text eol=crlf
+*.npz binary
+*.zip binary
+*.png binary
+*.jpg binary
+moteur/page/app.js linguist-generated

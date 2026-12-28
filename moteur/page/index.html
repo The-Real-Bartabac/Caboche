@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caboche</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c6 0 9 4 9 10 0 4-2 7-4 9v7H11v-7c-2-2-4-5-4-9C7 7 10 3 16 3z' fill='%23808c86'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/page/style.css">
+</head>
+<body>
+<canvas id="scene" aria-label="Tête en 3D. Fais glisser pour la tourner, molette pour zoomer."></canvas>
+<div id="depose" hidden><p>Lâche tes images</p></div>
+
+<main id="colonne">
+  <h1>Caboche</h1>
+
+  <form id="nouvelle">
+    <label class="zone" id="zone">
+      <input type="file" id="choix" accept="image/png,image/jpeg,image/webp" multiple>
+      <strong>Dépose une planche ou des photos</strong>
+      <span>Clique pour choisir, ou colle une capture avec Ctrl+V. Jusqu'à 8 images de la même personne.</span>
+    </label>
+    <ul id="choisies"></ul>
+    <label class="champ">Nom <input id="nom" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Louison"></label>
+    <button class="plein" id="lance" disabled>Faire la tête</button>
+    <p class="mot" id="moteur" role="status"></p>
+  </form>
+
+  <section id="encours" hidden>
+    <h2 id="titre"></h2>
+    <ol id="etapes">
+      <li data-e="decoupe"><b>Découpe</b><time></time><span></span></li>
+      <li data-e="visages"><b>Visages</b><time></time><span></span></li>
+      <li data-e="forme"><b>Forme de la tête</b><time></time><span></span></li>
+      <li data-e="peau"><b>Peau</b><time></time><span></span></li>
+    </ol>
+    <button class="simple" id="arrete">Arrêter</button>
+  </section>
+
+  <section id="faite" hidden>
+    <h2 id="nomfait"></h2>
+    <p id="bilan"></p>
+    <div class="rangee">
+      <button class="plein" id="ouvre">Ouvrir le dossier</button>
+      <button class="simple" id="encore">Nouvelle tête</button>
+    </div>
+  </section>
+
+  <p id="erreur" role="alert" hidden></p>
+
+  <section id="galerie" hidden>
+    <h2>Têtes déjà faites</h2>
+    <ul id="liste"></ul>
+  </section>
+</main>
+
+<div id="reglages">
+  <div class="groupe" id="vues" role="group" aria-label="Point de vue">
+    <button data-v="0">Face</button><button data-v="40">Trois quarts</button><button data-v="90">Profil</button><button data-v="180">Dos</button>
+  </div>
+  <div class="groupe" id="matiere" role="group" aria-label="Matière" hidden>
+    <button data-m="peau" aria-pressed="true">Peau</button><button data-m="argile" aria-pressed="false">Argile</button>
+  </div>
+  <div class="groupe" id="mine" role="group" aria-label="Expression" hidden>
+    <button data-g="Photo" aria-pressed="true">Photo</button><button data-g="Repos" aria-pressed="false">Au repos</button><button data-g="Joie" aria-pressed="false">Joie</button><button data-g="Surprise" aria-pressed="false">Surprise</button><button data-g="Degout" aria-pressed="false">Dégoût</button><button data-g="Souffler" aria-pressed="false">Souffler</button><button data-g="Gauche" aria-pressed="false">Bouche à gauche</button>
+  </div>
+  <div class="groupe" id="voix" hidden><button aria-pressed="false">Parler</button></div>
+</div>
+
+<ul id="planche" aria-label="Photos analysées"></ul>
+<script type="module" src="/page/app.js"></script>
+</body>
+</html>

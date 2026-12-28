@@ -1,0 +1,13 @@
+# Telecharge par l'installateur
+/modeles/
+/outils/
+/moteur/gnm_source/
+
+# Tes photos et tes tetes restent chez toi
+/photos/
+/resultats/
+/journal.txt
+
+__pycache__/
+*.pyc
+node_modules/
