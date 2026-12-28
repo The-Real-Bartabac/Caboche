@@ -19,6 +19,10 @@ body {
   display: flex; flex-direction: column; gap: 24px; overflow-y: auto; scrollbar-width: thin;
 }
 h1 { font-size: 30px; line-height: 1.05; font-weight: 600; font-stretch: 80%; letter-spacing: -.01em; }
+header { display: flex; align-items: baseline; justify-content: space-between; }
+#langue { display: flex; }
+#langue button { padding: 4px 8px; border: 0; border-bottom: 2px solid var(--trait); background: none; color: var(--doux); font-size: 13px; cursor: pointer; }
+#langue button[aria-pressed=true] { border-color: var(--crayon); color: var(--crayon); font-weight: 600; }
 h2 { font-size: 18px; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
 #encours h2, #faite h2 { font-size: 24px; }
 

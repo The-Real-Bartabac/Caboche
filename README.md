@@ -24,15 +24,17 @@ Des photos d'un visage, et une tête 3D texturée en sort. Tout se passe sur ton
 ## Installation
 
 1. Télécharge le projet (bouton vert **Code**, puis **Download ZIP**) et décompresse-le.
-2. Lance `1 - Installer.bat`. Il télécharge Python, ses bibliothèques et les modèles (1,7 Go), le tout dans le dossier de Caboche.
-3. Lance `3 - Activer la carte graphique.bat` si tu en as une (facultatif). Il ajoute deux fichiers signés par Microsoft.
-4. Lance `2 - Lancer Caboche.bat`. La page s'ouvre dans ton navigateur.
+2. Lance `1 - Install.bat`. Il télécharge Python, ses bibliothèques et les modèles (1,7 Go), le tout dans le dossier de Caboche.
+3. Lance `3 - GPU.bat` si tu en as une (facultatif). Il ajoute deux fichiers signés par Microsoft.
+4. Lance `2 - Caboche.bat`. La page s'ouvre dans ton navigateur.
 
 Windows peut afficher un avertissement au premier lancement, parce que les fichiers viennent d'Internet et ne sont pas signés. Tu peux les ouvrir avec le Bloc-notes pour voir ce qu'ils font.
 
 Pour désinstaller, supprime le dossier.
 
 ## Utilisation
+
+L'interface est en français et en anglais (boutons **FR / EN** en haut).
 
 Dépose tes images dans la page, donne un nom, clique sur **Faire la tête**. Pour essayer tout de suite, prends `exemples/Louison.jpg`.
 
@@ -66,7 +68,7 @@ Unity les appelle Blend Shapes et Unreal, Morph Targets. Ce sont des déformatio
 2. Caboche règle les 253 paramètres de forme de la tête GNM pour que ces repères tombent au bon endroit sur toutes les photos à la fois.
 3. Les photos sont projetées sur la tête, débarrassées d'une partie de leur éclairage, puis fondues en une seule texture.
 
-Le code est dans `moteur/` : `calage.py` pour la forme, `projection.py` pour la peau et les yeux, `interface.py` et `page/` pour l'interface. Pour reconstruire la page après avoir modifié `source.js` : `npm install` puis `npm run build` dans `moteur/page`.
+Le code est dans `moteur/` : `calage.py` pour la forme, `projection.py` pour la peau et les yeux, `interface.py` et `page/` pour l'interface (traductions dans `page/langue.js`). Pour reconstruire la page après avoir modifié `source.js` : `npm install` puis `npm run build` dans `moteur/page`.
 
 ## Limites
 
@@ -93,7 +95,9 @@ Louison n'existe pas : son visage a été généré par une IA.
 
 Give it photos of a face, get a textured 3D head. Everything runs on your own PC, in a local web page: no photo is ever sent over the Internet.
 
-**The interface is in French.** There are only a few buttons, and they are [translated below](#the-buttons-in-english).
+The interface is in English and French: it follows your browser's language, and the **FR / EN** buttons at the top switch it.
+
+![Caboche: Louison's head, made from a sheet with three views](images/caboche-en.jpg)
 
 ## What it does
 
@@ -113,9 +117,9 @@ Give it photos of a face, get a textured 3D head. Everything runs on your own PC
 ## Installation
 
 1. Download the project (green **Code** button, then **Download ZIP**) and unzip it.
-2. Run `1 - Installer.bat`. It downloads Python, its libraries and the models (1.7 GB), all inside the Caboche folder.
-3. If you have a graphics card, run `3 - Activer la carte graphique.bat` (optional). It adds two files signed by Microsoft.
-4. Run `2 - Lancer Caboche.bat`. The page opens in your browser.
+2. Run `1 - Install.bat`. It downloads Python, its libraries and the models (1.7 GB), all inside the Caboche folder.
+3. If you have a graphics card, run `3 - GPU.bat` (optional). It adds two files signed by Microsoft.
+4. Run `2 - Caboche.bat`. The page opens in your browser.
 
 Windows may show a warning the first time, because the files come from the Internet and are not signed. You can open them in Notepad to see what they do.
 
@@ -123,7 +127,7 @@ To uninstall, delete the folder.
 
 ## How to use it
 
-Drop your images on the page, type a name and click **Faire la tête**. To try it right away, use `exemples/Louison.jpg`.
+Drop your images on the page, type a name and click **Make the head**. To try it right away, use `exemples/Louison.jpg`.
 
 The result is in `resultats/<name>`:
 
@@ -134,21 +138,6 @@ The result is in `resultats/<name>`:
 | `tete_peau.png` | the skin texture |
 | `apercu.jpg` | the photo and the 3D head side by side |
 
-### The buttons in English
-
-| On screen | Meaning |
-|---|---|
-| Dépose une planche ou des photos | Drop a sheet or photos here |
-| Nom | Name |
-| Faire la tête / Arrêter | Make the head / Stop |
-| Ouvrir le dossier / Nouvelle tête | Open the folder / New head |
-| Têtes déjà faites | Heads already made |
-| Face, Trois quarts, Profil, Dos | Front, three-quarter, side, back |
-| Peau / Argile | Skin / Clay |
-| Photo / Au repos | Expression from the photo / At rest |
-| Joie, Surprise, Dégoût, Souffler, Bouche à gauche | Joy, surprise, disgust, blowing, mouth to the left |
-| Parler | Talk |
-
 ### For a good result
 
 - Three views: one from the front, then one turned about 35 degrees to each side. A single front photo works, but the sides will be made up.
@@ -156,11 +145,15 @@ The result is in `resultats/<name>`:
 - A neutral expression, mouth closed.
 - Hair out of the way, or a shaved head: Caboche doesn't make hair.
 
+![Louison's expressions](images/expressions-en.jpg)
+
 ### Adding your own expressions
 
 In Blender, import `tete.glb`: the expressions are in **Object Data > Shape Keys**, with one slider each. You can mix them, or add one with **+** and sculpt it.
 
 Unity calls them Blend Shapes, and Unreal calls them Morph Targets. They are deformations: there are no bones in the face.
+
+The names are in French: `Joie` (joy), `Surprise`, `Degout` (disgust), `Souffler` (blow), `Gauche` (mouth left), `Cligne` (blink), `Repos` (rest), and `A`, `O`, `E`, `M` for speech.
 
 ## How it works
 
@@ -168,7 +161,7 @@ Unity calls them Blend Shapes, and Unreal calls them Morph Targets. They are def
 2. Caboche adjusts the 253 shape parameters of the GNM head so that these landmarks fall in the right place in all the photos at once.
 3. The photos are projected onto the head, part of their lighting is removed, and they are blended into a single texture.
 
-The code is in `moteur/`: `calage.py` for the shape, `projection.py` for the skin and eyes, `interface.py` and `page/` for the interface. To rebuild the page after editing `source.js`, run `npm install` then `npm run build` in `moteur/page`.
+The code is in `moteur/`: `calage.py` for the shape, `projection.py` for the skin and eyes, `interface.py` and `page/` for the interface (translations are in `page/langue.js`). Comments are in French. To rebuild the page after editing `source.js`, run `npm install` then `npm run build` in `moteur/page`.
 
 ## Limits
 

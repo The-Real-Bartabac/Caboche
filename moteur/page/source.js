@@ -1,3 +1,4 @@
+import "./langue.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -226,7 +227,7 @@ async function envoie(chemin, corps = {}) {
   let r;
   try {
     r = await fetch(chemin, { method: "POST", headers: { "X-Caboche": "1", "Content-Type": "application/json" }, body: JSON.stringify(corps) });
-  } catch { throw new Error("Le programme ne répond plus. Relance « 2 - Lancer Caboche.bat »."); }
+  } catch { throw new Error("Le programme ne répond plus. Relance « 2 - Caboche.bat »."); }
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.erreur || "Ça n'a pas marché.");
 }
@@ -435,7 +436,7 @@ async function regarde() {
   } catch {
     $("#moteur").textContent = "";
     vue.coupe = true;
-    return erreur("Le programme ne répond plus. Relance « 2 - Lancer Caboche.bat », cette page se reconnectera toute seule.");
+    return erreur("Le programme ne répond plus. Relance « 2 - Caboche.bat », cette page se reconnectera toute seule.");
   }
   if (vue.coupe) { vue.coupe = false; erreur(""); vue.ecran !== "faite" && vue.ecran !== "nouvelle" && nouvelle(); galerie(); }
   etat = e;

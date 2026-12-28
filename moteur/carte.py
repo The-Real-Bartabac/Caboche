@@ -48,9 +48,9 @@ def main():
     (tete.MODELES / "carte_graphique.json").unlink(missing_ok=True)
     tete.prepare()
     if tete.carte_utilisable():
-        tete.dis("C'EST BON : les prochaines tetes passeront par la carte graphique.")
+        tete.dis("C'EST BON : les prochaines tetes passeront par la carte graphique. / ALL GOOD: the graphics card will be used.")
     else:
-        tete.dis("La carte ne convient pas. Rien n'est casse, le processeur continue de faire le travail.")
+        tete.dis("La carte ne convient pas, le processeur continue de faire le travail. / This card can't be used, the processor will do the work.")
         raise SystemExit(1)
 
 

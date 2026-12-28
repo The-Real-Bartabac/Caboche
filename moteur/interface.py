@@ -54,7 +54,7 @@ class Atelier:
             self.prepare_argile()
             self.modele = tete.charge()
             self.moteur = dict(etat="pret", erreur=None, carte=getattr(self.modele, "sur_carte", None))
-            tete.dis("Interface prete.")
+            tete.dis("Interface prete. / Ready.")
         except Exception as e:
             traceback.print_exc()
             self.moteur = dict(etat="panne", erreur=str(e) or type(e).__name__)
@@ -342,7 +342,7 @@ def main():
     navigateur = "--sans-navigateur" not in sys.argv
     for port in PORTS:
         if deja_ouverte(port):
-            tete.dis("L'interface tourne deja.")
+            tete.dis("L'interface tourne deja. / Already running.")
             if navigateur:
                 webbrowser.open("http://127.0.0.1:%d/" % port)
             return
@@ -357,7 +357,7 @@ def main():
     Reponse.atelier = Atelier()
     adresse = "http://127.0.0.1:%d/" % port
     tete.dis("Interface : " + adresse)
-    tete.dis("GARDE CETTE FENETRE OUVERTE. La fermer arrete tout.")
+    tete.dis("GARDE CETTE FENETRE OUVERTE, la fermer arrete tout. / KEEP THIS WINDOW OPEN, closing it stops everything.")
     if navigateur:
         webbrowser.open(adresse)
     try:

@@ -131,7 +131,7 @@ def carte_utilisable():
         d = dict(version=version, bonne=False, echecs=0)
     if d["bonne"] or d["echecs"] >= 3:
         return d["bonne"]
-    dis("Premier essai de la carte graphique, une minute ou deux...")
+    dis("Premier essai de la carte graphique, une minute ou deux... / First test of the graphics card, a minute or two...")
     try:
         # A part : si le pilote plante, seul cet essai s'arrete.
         p = subprocess.run([sys.executable, "-u", str(ICI / "tete.py"), "--essai-carte"], timeout=300)
@@ -184,7 +184,7 @@ def charge():
     dis("Modele de tete GNM (54 Mo la premiere fois)")
     if not list(cache.rglob("gnm_head.npz")):
         gnm_numpy.GNM.from_remote(version=gnm_numpy.GNMMajorVersion.V4, variant=gnm_numpy.GNMVariant.HEAD, cache_dir=cache)
-    dis("Modele de reperes (1,6 Go la premiere fois)")
+    dis("Modele de reperes / Landmark model (1,6 Go / GB la premiere fois / the first time)")
     if not list((cache / "v4_0" / "landmarks").rglob("model.tflite")):
         ouvre_modele(False)
     return Reperage()
@@ -448,7 +448,7 @@ def main():
     modele = charge()
     fini.set()
     if o.preparer:
-        dis("TOUT EST PRET")
+        dis("TOUT EST PRET / ALL SET")
         return
     if not all([une_tete(n, p, modele, o.relief, o.texture) for n, p in lots]):
         raise SystemExit(1)
