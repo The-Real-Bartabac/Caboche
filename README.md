@@ -17,6 +17,7 @@ Des photos d'un visage, et une tête 3D texturée en sort. Tout se passe sur ton
 ## Il te faut
 
 - Windows 10 ou 11, 64 bits.
+- Pas besoin d'installer Python : l'installateur met Python 3.12 dans le dossier de Caboche, sans toucher à celui que tu as peut-être déjà.
 - Environ 3 Go de libres et une connexion pour l'installation.
 - Une carte graphique récente si possible. Sans elle, ça marche aussi : compte environ une minute par vue en plus.
 
@@ -105,6 +106,7 @@ Give it photos of a face, get a textured 3D head. Everything runs on your own PC
 ## What you need
 
 - Windows 10 or 11, 64-bit.
+- No need to install Python: the installer puts Python 3.12 inside the Caboche folder and leaves any version you already have alone.
 - About 3 GB of free space, and a connection for the installation.
 - A recent graphics card if possible. It works without one too, but count about one more minute per view.
 
